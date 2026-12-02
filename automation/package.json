@@ -1,0 +1,17 @@
+{
+  "name": "daily-coding-automation",
+  "version": "1.0.0",
+  "description": "Automated daily coding problem fetcher, solver, and GitHub pusher",
+  "main": "src/main.js",
+  "scripts": {
+    "run": "node src/main.js",
+    "setup": "node src/main.js",
+    "install-deps": "npm install"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^10.6.2"
+  }
+}
