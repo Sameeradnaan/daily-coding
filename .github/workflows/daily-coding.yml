@@ -1,0 +1,39 @@
+name: Daily Coding Automation
+
+on:
+  schedule:
+    # Runs every day at 8:30 AM UTC
+    - cron: '30 8 * * *'
+    # Also allows manual trigger from GitHub UI
+    workflow_dispatch:
+
+jobs:
+  automation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: cd automation && npm install
+
+      - name: Run Daily Automation
+        run: cd automation && node src/main.js
+        env:
+          GITHUB_USERNAME: ${{ secrets.GITHUB_USERNAME }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: daily-coding
+          GITHUB_REMOTE: https://github.com/Siddhartha23-stack/daily-coding.git
+          DAILY_CODING_PATH: /home/runner/work/daily-coding/daily-coding
+
+      - name: Send Daily Email Report
+        run: cd automation && node src/scheduler/send_mail.js
+        env:
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}

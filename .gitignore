@@ -1,12 +1,8 @@
-# Logs
-logs
+daily-automation/
+*.env
 *.log
-
-# Runtime artifacts
-.next
+*.next
 *.local
 .env
-
-# OS generated files
-.DS_Store
-Thumbs.db
+.next
+*.local
