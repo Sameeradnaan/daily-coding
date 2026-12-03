@@ -1,11 +1,13 @@
+
 name: Daily Coding Automation
 
 on:
   schedule:
-    # 8:30 AM IST is 03:00 AM UTC
-    - cron: '0 3 * * *'
-    # Also allows manual trigger from GitHub UI
-    workflow_dispatch:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   automation:
@@ -18,21 +20,24 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
 
       - name: Install dependencies
-        run: cd automation && npm install
+        working-directory: automation
+        run: npm install
 
       - name: Run Daily Automation
-        run: cd automation && node src/main.js
+        working-directory: automation
+        run: node src/main.js
         env:
           GITHUB_USERNAME: ${{ secrets.REPO_USER }}
           GITHUB_TOKEN: ${{ secrets.REPO_TOKEN }}
           GITHUB_REPO: daily-coding
-          DAILY_CODING_PATH: /home/runner/work/daily-coding/daily-coding
+          DAILY_CODING_PATH: ${{ github.workspace }}
 
       - name: Send Daily Email Report
-        run: cd automation && node src/scheduler/send_mail.js
+        working-directory: automation
+        run: node src/scheduler/send_mail.js
         env:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
