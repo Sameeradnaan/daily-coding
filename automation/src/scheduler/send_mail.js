@@ -5,7 +5,7 @@ const path = require('path');
 
 async function sendDailyProblemMail() {
   const user = process.env.EMAIL_USER;
-  const pass = process.env.EMAIL_PASS;
+  const pass = process.env.EMAIL_PASS;  
   const recipient = process.env.EMAIL_TO;
 
   if (!user || !pass || !recipient) {
