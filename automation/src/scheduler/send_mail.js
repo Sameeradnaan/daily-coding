@@ -26,7 +26,7 @@ async function sendDailyProblemMail() {
       <p>Problem: ${data.name}</p>
       <p>Difficulty: ${data.difficulty || 'Unknown'}</p>
       <p><a href="${data.url}">Open Problem</a></p>
-      <p>Date: ${data.date}</p>
+      <p><b>Problem Link:</b> ${data.url}</p>
     `;
   }
 
